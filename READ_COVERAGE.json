@@ -1,0 +1,75 @@
+{
+  "paper": {
+    "title": "ThriftLLM: On Cost-Effective Selection of Large Language Models for Classification Queries",
+    "version": "arXiv v4",
+    "url": "https://arxiv.org/abs/2501.04901v4",
+    "pdf_sha256": "b51372c2f3b508ce55ceb9d01756cb37fcde4a050b9ba206c7d2f6d261c64763"
+  },
+  "depth": "express",
+  "read_from": "arXiv LaTeX source (main.tex, content.tex, exp.tex, appendix.tex, cmd.tex); page numbers map sections to the v4 PDF through pdftotext",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Preliminaries",
+    "3 Probability Estimation and Response Aggregation",
+    "6.1 Experimental Setup",
+    "6.2 Performance on Text Classification Query (text and the Overruling panel of Figure 4)",
+    "6.4 Ablation Study (Overruling parts: Table 7, Table 8, Figure 6)",
+    "7 Conclusion"
+  ],
+  "sections_skimmed": [
+    "4 Adaptive LLM Selection (definitions, lemma and theorem statements, algorithm captions)",
+    "5 Related Work",
+    "6.3 Performance on Entity Matching Query",
+    "Appendix: Proofs",
+    "Appendix: Additional Experiments (captions and the running-time paragraph)",
+    "References"
+  ],
+  "pages_total": 19,
+  "pages_read": 9,
+  "pages_read_list": [1, 2, 3, 4, 8, 9, 10, 11, 12],
+  "pages_skimmed": 10,
+  "pages_skimmed_list": [5, 6, 7, 13, 14, 15, 16, 17, 18, 19],
+  "figures_total": 14,
+  "tables_total": 8,
+  "figures_inspected": [
+    "Figure 4, Overruling panel: all 5 methods, coordinates read from the TikZ source",
+    "Figure 6 (a) accuracy and (b) cost proportion: ThriftLLM, SurGreedyLLM and GPT-4o, coordinates read from the TikZ source",
+    "Table 2: dataset details for text classification",
+    "Table 4: the 12 commercial LLM APIs and their prices",
+    "Table 5: ThriftLLM vs LLM-Blender",
+    "Table 7: ThriftLLM vs single LLMs",
+    "Table 8: accuracy across historical data on Overruling",
+    "Figure 1 and Figure 2: captions and the worked example in the text only, images not opened"
+  ],
+  "code": {
+    "repo": "https://github.com/kkhuang81/thriftLLM",
+    "commit": "abf5173f725d8f6a2979068a18c481fb7c2a1106",
+    "license": "none (no LICENSE file in the tree)",
+    "files_read": [
+      {"path": "src/main.py", "lines": 51},
+      {"path": "src/ThriftLLM.py", "lines": 255},
+      {"path": "src/price.py", "lines": 36},
+      {"path": "README.md", "lines": 13},
+      {"path": "run.sh", "lines": 34},
+      {"path": "requirements.txt", "lines": 9}
+    ]
+  },
+  "excluded": [
+    {"path": "src/AdaptSelect.py", "reason": "On the reproduced path (SurGreedyLLM and adaptive selection). Not read in this express stage; the baseline stage must read it before running."},
+    {"path": "src/PredictionAccuracy.py", "reason": "On the reproduced path (numba Monte Carlo estimate of correctness probability). Not read yet; same as above."},
+    {"path": "src/cluster.py", "reason": "On the reproduced path (k-means pre-clustering and per-cluster success probabilities). Not read yet; same as above."},
+    {"path": "src/utils.py", "reason": "On the reproduced path (row decoding, embedding keys). Not read yet; same as above."},
+    {"path": "src/run.sh", "reason": "Duplicate of the top-level run.sh loops, which were read"},
+    {"path": "data/OVERRULING/*", "reason": "Shape checked only (1,728 historical rows, 432 test rows, 12 model columns); contents not audited"},
+    {"path": "config/prompt/*", "reason": "Prompts used to collect the LLM answers; not needed because the answers are precomputed"}
+  ],
+  "open_questions": [
+    "Figure 6(a) gives ThriftLLM 94.21% (407 of 432) at B = 1e-5 and 95.37% (412 of 432) at B = 1e-3. Figure 4a gives 95.14% (411 of 432) and 95.60% (413 of 432), and Table 8 'Original' gives 95.14 and 95.60. The ThriftLLM cost at B = 1e-5 also differs: 0.635 of the budget in Figure 6(b) vs 0.587e-5 USD in Figure 4a. Which run is the reported baseline?",
+    "Section 3.1 says the success probabilities come from DBSCAN clusters of OpenAI embeddings. run.sh uses k-means with 8 clusters for Overruling, and README.md uses k-means with 4 clusters and 12 threads. Which setting produced Figure 4a?",
+    "Table 5 gives ThriftLLM 89.94 on Hellaswag and Table 7 gives 89.86. This is not the reproduced result and is noted only.",
+    "price.py prices 13 models, including gpt-4-turbo, while the answer table has the 12 models of Table 4. Cost per query counts input tokens with cl100k_base for every model and assumes 1 output token.",
+    "exp/OVERRULING_results.txt in the repository is 0 bytes, so there is no released output log to replay.",
+    "main.py sets random.seed(42). Whether the numba Monte Carlo sampling and k-means are seeded is unknown until PredictionAccuracy.py, cluster.py and parameters.py are read."
+  ]
+}

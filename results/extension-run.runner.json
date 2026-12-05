@@ -1,0 +1,10 @@
+{
+ "ran": true,
+ "exit_code": 0,
+ "cohort": "test",
+ "seconds": 9.33,
+ "outputs": [
+  "results/extension-run/summary.json",
+  "results/extension-run/per_query.jsonl"
+ ]
+}

@@ -1,0 +1,70 @@
+{"cohort": "test", "n": 432, "seconds": 9.33, "mechanism_mean_pairwise_error_phi_fit_rows": 0.639722076231477}
+{
+ "accuracy_indep_selection": 0.9537037037037037,
+ "correct_indep_selection": 412.0,
+ "mean_cost_indep_selection": 7.966210648148148e-05,
+ "accuracy_emp_selection": 0.9513888888888888,
+ "mean_cost_emp_selection": 6.118135416666667e-05,
+ "mean_set_size_indep": 9.194444444444445,
+ "overstatement_indep": [
+  0.045932939887082996,
+  0.02740260500485577,
+  0.06676595693604674
+ ],
+ "overstatement_emp": [
+  0.008380383189608443,
+  -0.010178322602455558,
+  0.02890589389791209
+ ],
+ "brier_diff_indep_minus_emp": [
+  0.0022975647259962963,
+  0.0004871103332424089,
+  0.0043456343212651865
+ ],
+ "by_set_size": {
+  "4+": {
+   "n": 432,
+   "overstatement_indep": 0.045932939887082996,
+   "overstatement_emp": 0.008380383189608443
+  }
+ },
+ "by_cluster": {
+  "0": {
+   "n": 52,
+   "overstatement_indep": -1.8377298497151118e-06
+  },
+  "1": {
+   "n": 44,
+   "overstatement_indep": 0.06608980809079544
+  },
+  "2": {
+   "n": 81,
+   "overstatement_indep": 0.07375434147952396
+  },
+  "3": {
+   "n": 42,
+   "overstatement_indep": 0.023808855085496225
+  },
+  "4": {
+   "n": 58,
+   "overstatement_indep": 0.0517194040410411
+  },
+  "5": {
+   "n": 66,
+   "overstatement_indep": 0.029958233274683693
+  },
+  "6": {
+   "n": 66,
+   "overstatement_indep": 0.06036567223392756
+  },
+  "7": {
+   "n": 23,
+   "overstatement_indep": 0.0434781419911317
+  }
+ },
+ "selection_discordant": {
+  "indep_better": 1,
+  "emp_better": 0,
+  "mcnemar_exact_p": 1.0
+ }
+}

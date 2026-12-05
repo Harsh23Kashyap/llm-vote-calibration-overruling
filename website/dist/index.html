@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <meta name="color-scheme" content="light dark">
+  <title>ThriftLLM calibration check on Overruling</title>
+  <meta name="description" content="An independent check of how far ThriftLLM's independence-based accuracy estimate sits from the realized accuracy of the LLM sets it picks on the Overruling dataset.">
+  <script type="module" crossorigin src="/llm-vote-calibration-overruling/assets/main-BB4NOojX.js"></script>
+  <link rel="stylesheet" crossorigin href="/llm-vote-calibration-overruling/assets/main-B18fJgDX.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="/llm-vote-calibration-overruling/">ThriftLLM calibration check</a>
+    <nav aria-label="Sections">
+      <a href="#paper">The paper</a>
+      <a href="#study">Our study</a>
+      <a href="#bench">Compare</a>
+      <a href="#details">Details</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="headnote" aria-labelledby="question">
+      <div class="headnote-text">
+        <h1 id="question">Does ThriftLLM's accuracy estimate hold when its models err together?</h1>
+        <p class="lede">ThriftLLM picks LLMs per query within a budget and scores each set with PA(S), assuming independent errors. At 1e-4 USD per query the paper reports 412 of 432 Overruling test queries correct.</p>
+        <p class="finding">At that budget, PA_indep was on average <mark class="hl figure">0.046</mark> above the chosen set's realized vote score over the 432 test queries (95% interval 0.027 to 0.067). <span class="cid">C1</span></p>
+        <p>At the same budget, a control scored on the models' actual joint answers was 0.008 above (95% interval -0.010 to 0.029, n = 432). <span class="cid">C3</span></p>
+        <p class="actions"><a class="button primary" id="open-saved" href="#bench">Open the saved comparison</a></p>
+      </div>
+      <aside class="record" aria-labelledby="saved-title">
+        <h2 id="saved-title" class="record-title">Saved comparison</h2>
+        <h3 class="record-setting">Pooled over the 5 budgets</h3>
+        <dl class="record-list">
+          <dt><svg class="tally" viewBox="0 0 4 16" aria-hidden="true" focusable="false"><path d="M2 1v14"/></svg>Single models</dt>
+          <dd><span class="num">0.010</span>, 85 query-budget pairs</dd>
+          <dt><svg class="tally" viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M2 1v14M7 1v14M12 1v14M17 1v14"/><path class="tally-open" d="M21 8h6M24 5v6"/></svg>Sets of 4 or more</dt>
+          <dd><span class="num">0.046</span>, 1,729 query-budget pairs <span class="cid">C5</span></dd>
+        </dl>
+      </aside>
+    </section>
+
+    <section id="paper" class="half" aria-labelledby="paper-title">
+      <h2 id="paper-title">The paper</h2>
+      <p>Huang, Shi, Ding, Li, Fei, Lakshmanan and Xiao, PVLDB. Aim: answer classification queries accurately at low LLM cost.</p>
+      <h3>Method in plain terms</h3>
+      <ol class="steps">
+        <li>Estimate each model's accuracy per cluster of past queries.</li>
+        <li>Weight votes by the log-odds of accuracy and score a set with PA(S), assuming independent errors.</li>
+        <li>Add models greedily within the budget.</li>
+      </ol>
+      <h3>Reproduced on 349 historical queries</h3>
+      <p>The authors' code was within the preset tolerance at 3 of 3 budgets, with 336, 339 and 338 correct. <span class="cid">C11</span></p>
+    </section>
+
+    <section id="study" class="half" aria-labelledby="study-title">
+      <h2 id="study-title">Our study</h2>
+      <p>Hypothesis: correlated errors make PA_indep overstate how often the chosen sets are right. The protocol was sealed before testing.</p>
+      <h3>Mechanism, 1,728 historical queries</h3>
+      <p><svg class="tally" viewBox="0 0 64 16" aria-hidden="true" focusable="false"><path d="M2 1v14M7 1v14M12 1v14M17 1v14M0 13L19 3M30 1v14M35 1v14M40 1v14M45 1v14M28 13L47 3M56 1v14M61 1v14"/></svg>Mean pairwise error phi across the 12 models: 0.640. <span class="cid">C2</span></p>
+      <h3>At 1e-4 USD per query, 432 test queries</h3>
+      <ul class="claims">
+        <li>Gap <mark class="hl">0.046</mark> (0.027 to 0.067). <span class="cid">C1</span></li>
+        <li>Control 0.008 (-0.010 to 0.029); paired Brier difference 0.0023 (0.0005 to 0.0043). <span class="cid">C3 C10</span></li>
+        <li>Chosen sets 412 of 432 correct (95.4%), the paper's count, with a reimplemented selector. <span class="cid">C7</span></li>
+      </ul>
+      <h3>Across the 5 budgets</h3>
+      <p>Not shown: PA_emp within plus or minus 0.025; its upper bounds are 0.029 to 0.037. <span class="cid">C4</span></p>
+      <h3>Selecting with PA_emp, at 1e-4 and per budget</h3>
+      <p>411 against 412 of 432 at 1e-4, with 0 to 2 discordant queries per budget, under the floor of 6: inconclusive. <span class="cid">C9</span></p>
+      <h3>Checks on the whole run</h3>
+      <p>Validator: 16 of 16 checks, 9 of 9 corrupted inputs rejected; a clean rerun matched byte for byte. <span class="cid">C12</span></p>
+    </section>
+
+    <section id="bench" class="bench" aria-labelledby="bench-title">
+      <h2 id="bench-title">Compare two measurements</h2>
+      <p class="intro">What the application does: compare two measured gaps, inspect their evidence and download a record that a bundled checker verifies.</p>
+      <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" class="error" hidden>
+        <p>The saved results could not be loaded, so the bench has nothing to compare. Check the connection and try again.</p>
+        <button id="retry" class="button" type="button">Retry</button>
+      </div>
+      <div id="app" hidden></div>
+    </section>
+
+    <section id="details" class="details" aria-labelledby="details-title">
+      <h2 id="details-title">Details</h2>
+      <details id="d-application">
+        <summary>Application</summary>
+        <p>The page loads data.json, which the build writes from claims.json and the validated run summary. The build refuses to write it if the validation did not pass or an input changed, and a projection check compares every field back. Each value on the bench is the claim's own display value. The download carries the package version, the data sha256 and the claim ids, and website/tools/check_export.py accepts it only if every field matches the published data. Your last pair is kept in local storage when the browser allows it.</p>
+      </details>
+      <details id="d-extension">
+        <summary>Extension</summary>
+        <p>We reimplemented the selection from the paper's Sections 2 and 3, because the authors' code has no license. The protocol, code and lockfile were sealed before the test queries were opened. Primary endpoint: the mean of PA_indep minus the realized vote score of the chosen set at 1e-4 USD per query, with a percentile bootstrap interval. Decision rule: supported if the lower bound is above 0 and the mechanism phi is above 0, which held. PA_emp uses the same clusters, historical queries and vote weights, and scores the vote on the historical queries' joint answers instead of assuming independence. The practical margin was 0.025 and the precision floor a half-width of 0.020; at 1e-4 USD per query the interval's half-width is 0.0197, within that floor.</p>
+        <p>At 1e-4 USD per query, 7 of 8 clusters have a positive gap, from 0.024 to 0.074, and selecting with PA_emp cost 6.12e-5 against 7.97e-5 USD per query. The gap is in the PA values; a change in selection accuracy is not shown.</p>
+      </details>
+      <details id="d-reproduction">
+        <summary>Reproduction</summary>
+        <p>The authors' code ran unmodified through a private driver on 349 historical queries held out as a development slice, at 3 budgets. One setting differed: the driver seeded their Monte Carlo sampler, which their script leaves unseeded. The cost ordering and adaptive saving reproduced; the accuracy ordering between ThriftLLM and GreedyLLM could not be resolved on the slice. Query classes come from k-means with 8 clusters, as in the authors' scripts, while the paper's text says DBSCAN. Not run: the authors' code on the 432 test queries, the other baseline budgets, a seed sweep of their sampler and sensitivity to the cluster method.</p>
+      </details>
+      <details id="methods">
+        <summary>Methods and limits</summary>
+        <p>One dataset, Overruling, with 2 classes; the paper's other datasets are not covered. The 12 answers are the ones stored in the authors' repository, and no answers were collected fresh. The selector is not the authors' full ThriftLLM: it leaves out the surrogate-greedy branch and adaptive pruning. The validator does not re-derive which set the selector picks, and it does not recompute per-model costs. The rerun used the same laptop and environment, so a cross-machine rerun is untested.</p>
+      </details>
+      <details id="d-evidence">
+        <summary>Evidence</summary>
+        <div id="claims-list"><p>The claim list loads with the saved results.</p></div>
+      </details>
+      <details id="d-sources">
+        <summary>Sources and licenses</summary>
+        <ul class="sources">
+          <li>Paper: ThriftLLM: On Cost-Effective Selection of Large Language Models for Classification Queries, <a href="https://arxiv.org/abs/2501.04901v4">arXiv 2501.04901v4</a>, CC BY-NC-SA 4.0; venue PVLDB, <a href="https://doi.org/10.14778/3749646.3749702">doi.org/10.14778/3749646.3749702</a>.</li>
+          <li>Authors' code: <a href="https://github.com/kkhuang81/thriftLLM">github.com/kkhuang81/thriftLLM</a>. It has no license file, so it was used privately for the baseline only, and this study's code reimplements the mechanism.</li>
+          <li>Overruling dataset: released through <a href="https://github.com/reglab/casehold">reglab/casehold</a> under the Apache License 2.0, from Zheng, Guha and colleagues, ICAIL 2021.</li>
+          <li>Design review: <a href="https://github.com/heydamir/unslop">Unslop</a> by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of ThriftLLM: On Cost-Effective Selection of Large Language Models for Classification Queries; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/llm-vote-calibration-overruling">Source and supplied research evidence</a></p></body>
+</html>

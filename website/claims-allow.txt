@@ -1,0 +1,12 @@
+# Structural numbers on the site that are not results: citation ids, licence versions and a venue year.
+# arXiv identifier 2501.04901v4
+2501
+# DOI 10.14778/3749646.3749702
+10.14778
+3749646.3749702
+# CC BY 4.0 and CC BY-NC-SA 4.0
+4.0
+# Apache License 2.0
+2.0
+# CaseHOLD venue year, ICAIL 2021
+2021

@@ -1,0 +1,270 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension-run/per_query.jsonl": "5541da416e953104f5a5db023e49e57c57e9d1f74cc848583dee0a10913e6bce",
+  "results/extension-run/summary.json": "0c2baf42908f7f8b853223ce3911adeb15c6186ee5cf8d194c53b28c19c458d2",
+  "PROTOCOL.md": "368dc42a3324e1122c89535fe6b991f461a50214611d936f630775ff7bfbd6b0"
+ },
+ "data_inputs": {
+  "Queried_OVERRULING_all_models_clean_train.csv": "d84356d406c2760044ce2b3c0dc1a8eb37b796cc1b3b6970fbec7596af335796",
+  "Queried_OVERRULING_all_models_clean_test.csv": "dc1dcc9c82c7a0229f92f6334c10f77a8ea7d9d94f51cf72f88f6fb155572d0f",
+  "OVERRULING_embeddings.json": "6717ca2030e4b8b5b78fa033a77c829bfb68fe80e9db23fe152c869c4f09396f"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "input hashes match PROTOCOL.md",
+   "ok": true,
+   "detail": "3 of 3 match"
+  },
+  {
+   "name": "split sizes 1,728 historical and 432 test",
+   "ok": true,
+   "detail": "1728 and 432"
+  },
+  {
+   "name": "historical and test splits are disjoint",
+   "ok": true,
+   "detail": "0 shared queries"
+  },
+  {
+   "name": "rows are 5 budgets x 432 queries in protocol order",
+   "ok": true,
+   "detail": "2160 rows; first mismatch at None"
+  },
+  {
+   "name": "row identities (size, members, budget, empty-set rule)",
+   "ok": true,
+   "detail": "0 bad rows []"
+  },
+  {
+   "name": "test cluster of every row equals nearest-centroid recomputation",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "cluster_sizes_fit equals recomputed k-means sizes",
+   "ok": true,
+   "detail": "recomputed [219, 148, 279, 179, 211, 284, 325, 83]"
+  },
+  {
+   "name": "pa_indep recomputed exactly from data (tolerance 1e-9)",
+   "ok": true,
+   "detail": "0 of 2160 differ; max abs diff 5.55e-16"
+  },
+  {
+   "name": "pa_emp_same_set recomputed from data (tolerance 1e-9)",
+   "ok": true,
+   "detail": "0 of 2160 differ; max abs diff 0"
+  },
+  {
+   "name": "realized vote score of set_indep recomputed from test labels",
+   "ok": true,
+   "detail": "0 of 2160 differ"
+  },
+  {
+   "name": "realized vote score of set_emp recomputed from test labels",
+   "ok": true,
+   "detail": "0 of 2160 differ"
+  },
+  {
+   "name": "mechanism phi recomputed on 1,728 historical rows",
+   "ok": true,
+   "detail": "recomputed 0.6397220762314767"
+  },
+  {
+   "name": "summary n equals 432 and primary budget is 1e-4",
+   "ok": true,
+   "detail": "n 432, primary 0.0001"
+  },
+  {
+   "name": "every summary.json point value and count recomputed from per_query.jsonl",
+   "ok": true,
+   "detail": "0 mismatches []"
+  },
+  {
+   "name": "bootstrap bounds within 0.002 of an independent percentile bootstrap (10,000 resamples)",
+   "ok": true,
+   "detail": "max bound difference 0.00000"
+  },
+  {
+   "name": "primary endpoint from raw data equals the reported point estimate",
+   "ok": true,
+   "detail": "recomputed 0.045933, reported 0.045933"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two lines",
+   "rejected": true,
+   "caught_by": [
+    "rows are 5 budgets x 432 queries in protocol order"
+   ]
+  },
+  {
+   "name": "reorder: swap the query ids of two primary-budget rows, then re-sort",
+   "rejected": true,
+   "caught_by": [
+    "test cluster of every row equals nearest-centroid recomputation",
+    "pa_indep recomputed exactly from data (tolerance 1e-9)",
+    "pa_emp_same_set recomputed from data (tolerance 1e-9)",
+    "realized vote score of set_indep recomputed from test labels",
+    "realized vote score of set_emp recomputed from test labels",
+    "primary endpoint from raw data equals the reported point estimate"
+   ]
+  },
+  {
+   "name": "score change: pa_indep + 0.01 on one row",
+   "rejected": true,
+   "caught_by": [
+    "pa_indep recomputed exactly from data (tolerance 1e-9)",
+    "every summary.json point value and count recomputed from per_query.jsonl"
+   ]
+  },
+  {
+   "name": "score change: primary point estimate + 0.001 in summary.json",
+   "rejected": true,
+   "caught_by": [
+    "every summary.json point value and count recomputed from per_query.jsonl",
+    "primary endpoint from raw data equals the reported point estimate"
+   ]
+  },
+  {
+   "name": "membership change: replace one model in a selected set",
+   "rejected": true,
+   "caught_by": [
+    "pa_indep recomputed exactly from data (tolerance 1e-9)"
+   ]
+  },
+  {
+   "name": "membership change: move one query to another cluster",
+   "rejected": true,
+   "caught_by": [
+    "test cluster of every row equals nearest-centroid recomputation",
+    "every summary.json point value and count recomputed from per_query.jsonl"
+   ]
+  },
+  {
+   "name": "membership change: one query's result replaced by another query's",
+   "rejected": true,
+   "caught_by": [
+    "test cluster of every row equals nearest-centroid recomputation",
+    "pa_indep recomputed exactly from data (tolerance 1e-9)",
+    "pa_emp_same_set recomputed from data (tolerance 1e-9)",
+    "every summary.json point value and count recomputed from per_query.jsonl"
+   ]
+  },
+  {
+   "name": "label flip: realized vote score 1 -> 0 on one row",
+   "rejected": true,
+   "caught_by": [
+    "realized vote score of set_indep recomputed from test labels",
+    "every summary.json point value and count recomputed from per_query.jsonl",
+    "bootstrap bounds within 0.002 of an independent percentile bootstrap (10,000 resamples)"
+   ]
+  },
+  {
+   "name": "label flip: one test reference answer flipped in the raw data",
+   "rejected": true,
+   "caught_by": [
+    "input hashes match PROTOCOL.md",
+    "realized vote score of set_indep recomputed from test labels",
+    "realized vote score of set_emp recomputed from test labels",
+    "primary endpoint from raw data equals the reported point estimate"
+   ]
+  }
+ ],
+ "recomputed": {
+  "overstatement_indep@1e-05": [
+   0.02049691622437421,
+   0.0006295783835040111,
+   0.042047920136168065
+  ],
+  "overstatement_emp@1e-05": [
+   0.015353310107374571,
+   -0.004648407699422882,
+   0.03680378938480914
+  ],
+  "brier_diff_indep_minus_emp@1e-05": [
+   0.0005952673513588262,
+   -2.7684188207983142e-05,
+   0.0013537035716890031
+  ],
+  "overstatement_indep@5e-05": [
+   0.04674816837440337,
+   0.02801437425620817,
+   0.06768427672623446
+  ],
+  "overstatement_emp@5e-05": [
+   0.011557693223457977,
+   -0.007412333498574298,
+   0.03253816971681111
+  ],
+  "brier_diff_indep_minus_emp@5e-05": [
+   0.00250608407360493,
+   0.0007080277404811606,
+   0.004545549607249077
+  ],
+  "overstatement_indep@0.0001": [
+   0.045932939887082996,
+   0.02740260500485577,
+   0.06676595693604674
+  ],
+  "overstatement_emp@0.0001": [
+   0.008380383189608443,
+   -0.010178322602455558,
+   0.02890589389791209
+  ],
+  "brier_diff_indep_minus_emp@0.0001": [
+   0.0022975647259962963,
+   0.0004871103332424088,
+   0.0043456343212651865
+  ],
+  "overstatement_indep@0.0005": [
+   0.04626781569207429,
+   0.027748862045063917,
+   0.0671006834348627
+  ],
+  "overstatement_emp@0.0005": [
+   0.009237921770552797,
+   -0.009279910731175699,
+   0.029759119665173923
+  ],
+  "brier_diff_indep_minus_emp@0.0005": [
+   0.002305916390375659,
+   0.0004887221668946352,
+   0.004383568503722992
+  ],
+  "overstatement_indep@0.001": [
+   0.04627723979310594,
+   0.027758501384974103,
+   0.06711052327791628
+  ],
+  "overstatement_emp@0.001": [
+   0.009549734195072827,
+   -0.00899848206713708,
+   0.030106037871701855
+  ],
+  "brier_diff_indep_minus_emp@0.001": [
+   0.0022277828805436412,
+   0.0004389572446475584,
+   0.004284360025673428
+  ],
+  "primary_endpoint": 0.04593293988708296,
+  "primary_ci95": [
+   0.027402605004855727,
+   0.06676595693604673
+  ],
+  "primary_half_width": 0.019681675965595502,
+  "decision": "supported",
+  "mechanism_phi": 0.6397220762314767,
+  "correct_of_432_at_1e-4": 412.0,
+  "clusters_positive_at_1e-4": 7,
+  "empty_sets_at_1e-5": 3
+ },
+ "not_covered": [
+  "the selector itself: the validator checks the reported sets against the budget and rescores them, but does not re-derive which set the PA-greedy rule picks",
+  "per-model call costs: token counts and Table 4 prices were not recomputed; costs are checked only against the budget and for equal sets"
+ ]
+}

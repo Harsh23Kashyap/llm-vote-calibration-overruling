@@ -1,0 +1,41 @@
+{"cohort": "dev", "n": 349, "seconds": 8.29, "mechanism_mean_pairwise_error_phi_fit_rows": 0.6436758298190128}
+{
+ "accuracy_indep_selection": 0.9713467048710601,
+ "correct_indep_selection": 339.0,
+ "mean_cost_indep_selection": 7.986227793696275e-05,
+ "accuracy_emp_selection": 0.9656160458452722,
+ "mean_cost_emp_selection": 6.442501432664756e-05,
+ "mean_set_size_indep": 9.0945558739255,
+ "overstatement_indep": [
+  0.02824955215254501,
+  0.011127449108958212,
+  0.04563539472819763
+ ],
+ "overstatement_emp": [
+  -0.009809715801188635,
+  -0.025950854283450158,
+  0.00857705378092942
+ ],
+ "brier_diff_indep_minus_emp": [
+  0.0007976641208397898,
+  -0.000894202952356414,
+  0.0027599325812952833
+ ],
+ "by_set_size": {
+  "2-3": {
+   "n": 1,
+   "overstatement_indep": -1.7544842134675775e-08,
+   "overstatement_emp": 0.0
+  },
+  "4+": {
+   "n": 348,
+   "overstatement_indep": 0.02833072907696279,
+   "overstatement_emp": -0.009837904639697796
+  }
+ },
+ "selection_discordant": {
+  "indep_better": 2,
+  "emp_better": 0,
+  "mcnemar_exact_p": 0.5
+ }
+}

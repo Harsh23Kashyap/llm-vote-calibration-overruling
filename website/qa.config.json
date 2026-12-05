@@ -1,0 +1,145 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": [
+    "thriftllm-bench"
+  ],
+  "steps": [
+    {
+      "name": "pick sets of 4 or more as the second measurement",
+      "actions": [
+        {
+          "select": [
+            "#pick-b",
+            "size-4plus"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#compare-note",
+            "Different settings"
+          ]
+        },
+        {
+          "text": [
+            "#card-b",
+            "1,729 query-budget pairs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open the saved comparison",
+      "actions": [
+        {
+          "click": "#open-saved"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#compare-note",
+            "Same setting, pooled over the 5 budgets"
+          ]
+        },
+        {
+          "text": [
+            "#card-a",
+            "Single models"
+          ]
+        },
+        {
+          "text": [
+            "#card-b",
+            "Sets of 4 or more"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open the evidence of the first measurement",
+      "actions": [
+        {
+          "click": "#card-a summary"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#card-a .paths"
+        },
+        {
+          "text": [
+            "#card-a .paths",
+            "summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open methods and limits",
+      "actions": [
+        {
+          "click": "#methods summary"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#methods p"
+        }
+      ]
+    },
+    {
+      "name": "step through set sizes",
+      "actions": [
+        {
+          "click": "#play"
+        },
+        {
+          "wait": 4200
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#playstate",
+            "done"
+          ]
+        },
+        {
+          "text": [
+            "#card-b",
+            "Sets of 4 or more"
+          ]
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "reducedExpect": [
+      {
+        "hidden": "#play"
+      }
+    ],
+    "play": "#play",
+    "pausedExpect": [
+      {
+        "text": [
+          "#playstate",
+          "paused"
+        ]
+      }
+    ]
+  },
+  "colorSchemes": [
+    "dark"
+  ],
+  "export": {
+    "trigger": "#export",
+    "checker": "python3 website/tools/check_export.py {file}"
+  },
+  "minTabStops": 8
+}

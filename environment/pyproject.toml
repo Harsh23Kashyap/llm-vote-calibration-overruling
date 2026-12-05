@@ -1,0 +1,18 @@
+[project]
+name = "thrift-overruling-env"
+version = "0.1.0"
+description = "Environment for the ThriftLLM Overruling baseline and the sealed extension runner"
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "numba",
+    "tiktoken",
+    "tqdm",
+    "nltk",
+    "pytest",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,13 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T23:33:48+0530",
+ "files": {
+  "PROTOCOL.md": "368dc42a3324e1122c89535fe6b991f461a50214611d936f630775ff7bfbd6b0",
+  "environment/pyproject.toml": "2e1dbc84bc1244c00bb895093db161645eada024c7756c48fb4be9d0ec92dcb2",
+  "environment/uv.lock": "d5ac17b6fe58d6360f109c4505a404dc6a000c6c896d3e8543dd3d755e682b7c",
+  "scripts/run_extension.py": "1ef206f8ed51eb1a747198b7f1c99bfc5f64491d449dc80d7cb3dbd28aeb3edd",
+  "scripts/with_receipt.py": "64ff1708f795135e42d2e02b50c079746d0c2b1b8a56403abb2e40df50357450",
+  "src/thrift_calib.py": "0ae276d7fdf3665e67b9d6583602fba068be05fa16bab45c931610db80911e16",
+  "tests/test_thrift_calib.py": "c9a178fc93556bac116faa96b21374b4fe85a613fcb3c6e9b0d06e3b46ae7c21"
+ }
+}
