@@ -2,6 +2,9 @@
 
 This is an independent study of one assumption in ThriftLLM: On Cost-Effective Selection of Large Language Models for Classification Queries (Huang, Shi, Ding, Li, Fei, Lakshmanan and Xiao; PVLDB, DOI 10.14778/3749646.3749702; read at arXiv 2501.04901v4). For each classification query, ThriftLLM picks a set of LLMs under a per-query budget. It scores a candidate set with PA(S), the probability that the set's weighted vote is right, computed as if the models err independently. The paper states this assumption at the opening of Section 3.
 
+- [Live study and interactive explorer](https://harsh23kashyap.github.io/llm-vote-calibration-overruling/)
+- [GitHub repository](https://github.com/Harsh23Kashyap/llm-vote-calibration-overruling)
+
 ## Question
 
 On Overruling, how far does the independence-based PA(S) sit from the accuracy that the chosen sets reach? The input is the 12 models' stored answers in the authors' repository; no model was queried here.

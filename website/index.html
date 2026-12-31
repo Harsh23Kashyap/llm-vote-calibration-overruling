@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <link rel="icon" href="data:,">
   <meta name="color-scheme" content="light dark">
   <title>ThriftLLM calibration check on Overruling</title>
@@ -23,7 +22,7 @@
   <main id="main" tabindex="-1">
     <section class="headnote" aria-labelledby="question">
       <div class="headnote-text">
-        <h1 id="question">Does ThriftLLM's accuracy estimate hold when its models err together?</h1>
+        <h1 id="question">Does ThriftLLM overestimate accuracy when models make the same mistakes?</h1>
         <p class="lede">ThriftLLM picks LLMs per query within a budget and scores each set with PA(S), assuming independent errors. At 1e-4 USD per query the paper reports 412 of 432 Overruling test queries correct.</p>
         <p class="finding">At that budget, PA_indep was on average <mark class="hl figure">0.046</mark> above the chosen set's realized vote score over the 432 test queries (95% interval 0.027 to 0.067). <span class="cid">C1</span></p>
         <p>At the same budget, a control scored on the models' actual joint answers was 0.008 above (95% interval -0.010 to 0.029, n = 432). <span class="cid">C3</span></p>
@@ -78,7 +77,7 @@
       <p class="intro">What the application does: compare two measured gaps, inspect their evidence and download a record that a bundled checker verifies.</p>
       <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
       <div id="error" class="error" hidden>
-        <p>The saved results could not be loaded, so the bench has nothing to compare. Check the connection and try again.</p>
+        <p>The saved results could not load. Check your connection and try again.</p>
         <button id="retry" class="button" type="button">Retry</button>
       </div>
       <div id="app" hidden></div>
