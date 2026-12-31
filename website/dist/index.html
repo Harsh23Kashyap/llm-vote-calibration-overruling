@@ -45,7 +45,7 @@
     <section id="paper" class="half" aria-labelledby="paper-title">
       <h2 id="paper-title">The paper</h2>
       <p>Huang, Shi, Ding, Li, Fei, Lakshmanan and Xiao, PVLDB. Aim: answer classification queries accurately at low LLM cost.</p>
-      <h3>Method in plain terms</h3>
+      <h3>How ThriftLLM estimates a vote’s accuracy</h3>
       <ol class="steps">
         <li>Estimate each model's accuracy per cluster of past queries.</li>
         <li>Weight votes by the log-odds of accuracy and score a set with PA(S), assuming independent errors.</li>
@@ -75,7 +75,7 @@
     </section>
 
     <section id="bench" class="bench" aria-labelledby="bench-title">
-      <h2 id="bench-title">Compare two measurements</h2>
+      <h2 id="bench-title">Compare observed accuracy and predicted accuracy</h2>
       <p class="intro">What the application does: compare two measured gaps, inspect their evidence and download a record that a bundled checker verifies.</p>
       <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
       <div id="error" class="error" hidden>
